@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{4E5020B3-7A8E-4AA7-A7D3-4F839C6237C7}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <RootNamespace>webspider</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <NMakeBuildCommandLine>py -3 scripts\buildproject.py --configuration Debug</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>py -3 scripts\buildproject.py --clean&#x0D;&#x0A;py -3 scripts\buildproject.py --configuration Debug</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>py -3 scripts\buildproject.py --clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)artifacts\Debug\WebSpider.exe</NMakeOutput>
+    <IncludeSearchPath>$(ProjectDir)include;$(ProjectDir)src;%(IncludeSearchPath)</IncludeSearchPath>
+    <NMakePreprocessorDefinitions>UNICODE;_UNICODE;%(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <IntDir>$(ProjectDir)artifacts\vs\Debug\</IntDir>
+    <OutDir>$(ProjectDir)artifacts\Debug\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <NMakeBuildCommandLine>py -3 scripts\buildproject.py --configuration Release</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>py -3 scripts\buildproject.py --clean&#x0D;&#x0A;py -3 scripts\buildproject.py --configuration Release</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>py -3 scripts\buildproject.py --clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)artifacts\Release\WebSpider.exe</NMakeOutput>
+    <IncludeSearchPath>$(ProjectDir)include;$(ProjectDir)src;%(IncludeSearchPath)</IncludeSearchPath>
+    <NMakePreprocessorDefinitions>UNICODE;_UNICODE;NDEBUG;%(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <IntDir>$(ProjectDir)artifacts\vs\Release\</IntDir>
+    <OutDir>$(ProjectDir)artifacts\Release\</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClInclude Include="include\webspider\capi.h" />
+    <ClInclude Include="include\webspider\crawlapi.h" />
+    <ClInclude Include="include\webspider\crawlmodels.h" />
+    <ClInclude Include="include\webspider\htmltools.h" />
+    <ClInclude Include="include\webspider\reportapi.h" />
+    <ClInclude Include="include\webspider\urltools.h" />
+    <ClInclude Include="include\webspider\versionapi.h" />
+    <ClInclude Include="include\webspider\webspider.h" />
+    <ClInclude Include="src\app\processdata.h" />
+    <ClInclude Include="src\app\processrun.h" />
+    <ClInclude Include="src\core\crawldata.h" />
+    <ClInclude Include="src\core\crawlengine.h" />
+    <ClInclude Include="src\core\crawlreport.h" />
+    <ClInclude Include="src\core\htmlparser.h" />
+    <ClInclude Include="src\core\keywordfilter.h" />
+    <ClInclude Include="src\handlers\pagehandler.h" />
+    <ClInclude Include="src\handlers\urlhandler.h" />
+    <ClInclude Include="src\platform\curlruntime.h" />
+    <ClInclude Include="src\platform\httpfetch.h" />
+    <ClInclude Include="src\support\cliparser.h" />
+    <ClInclude Include="src\support\consolesetup.h" />
+    <ClInclude Include="src\support\contenthash.h" />
+    <ClInclude Include="src\support\stopwatch.h" />
+    <ClInclude Include="src\support\texttools.h" />
+    <ClInclude Include="src\support\urltools.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\api\capi.cpp" />
+    <ClCompile Include="src\api\crawlapi.cpp" />
+    <ClCompile Include="src\api\versionapi.cpp" />
+    <ClCompile Include="src\app\appmain.cpp" />
+    <ClCompile Include="src\app\processdata.cpp" />
+    <ClCompile Include="src\app\processrun.cpp" />
+    <ClCompile Include="src\core\crawlengine.cpp" />
+    <ClCompile Include="src\core\crawlreport.cpp" />
+    <ClCompile Include="src\core\htmlparser.cpp" />
+    <ClCompile Include="src\core\keywordfilter.cpp" />
+    <ClCompile Include="src\handlers\pagehandler.cpp" />
+    <ClCompile Include="src\handlers\urlhandler.cpp" />
+    <ClCompile Include="src\platform\curlruntime.cpp" />
+    <ClCompile Include="src\platform\httpfetch.cpp" />
+    <ClCompile Include="src\support\cliparser.cpp" />
+    <ClCompile Include="src\support\consolesetup.cpp" />
+    <ClCompile Include="src\support\contenthash.cpp" />
+    <ClCompile Include="src\support\stopwatch.cpp" />
+    <ClCompile Include="src\support\texttools.cpp" />
+    <ClCompile Include="src\support\urltools.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

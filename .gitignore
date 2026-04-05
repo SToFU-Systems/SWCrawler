@@ -1,0 +1,16 @@
+﻿src/.vs/WebDriver/v16/
+tmp/
+bin/
+build/
+artifacts/
+.vs/
+src/.vs/
+__pycache__/
+*.VC.db
+*.VC.opendb
+*.user
+*.suo
+*.bak
+testpack/
+src/report.txt
+src/screenshot.png

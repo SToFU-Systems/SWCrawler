@@ -1,0 +1,119 @@
+﻿{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Debug",
+      "type": "shell",
+      "command": "python3",
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}\\scripts\\buildproject.py",
+          "--configuration",
+          "Debug"
+        ]
+      },
+      "args": [
+        "${workspaceFolder}/scripts/buildproject.py",
+        "--configuration",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$msCompile",
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Build Release",
+      "type": "shell",
+      "command": "python3",
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}\\scripts\\buildproject.py",
+          "--configuration",
+          "Release"
+        ]
+      },
+      "args": [
+        "${workspaceFolder}/scripts/buildproject.py",
+        "--configuration",
+        "Release"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile",
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Clean Output",
+      "type": "shell",
+      "command": "python3",
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}\\scripts\\buildproject.py",
+          "--clean"
+        ]
+      },
+      "args": [
+        "${workspaceFolder}/scripts/buildproject.py",
+        "--clean"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Example Crawl",
+      "type": "shell",
+      "command": "${workspaceFolder}/artifacts/Release/WebSpider",
+      "args": [
+        "--url",
+        "https://example.com",
+        "--depth",
+        "1",
+        "--threads",
+        "4",
+        "--max-pages",
+        "16",
+        "--reportfile",
+        "artifacts/example-report.txt"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}\\artifacts\\Release\\WebSpider.exe",
+        "args": [
+          "--url",
+          "https://example.com",
+          "--depth",
+          "1",
+          "--threads",
+          "4",
+          "--max-pages",
+          "16",
+          "--reportfile",
+          "artifacts/example-report.txt"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "Build Release",
+      "problemMatcher": []
+    }
+  ]
+}

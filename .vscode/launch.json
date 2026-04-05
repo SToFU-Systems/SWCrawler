@@ -1,0 +1,54 @@
+﻿{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch WebSpider (Debug)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/artifacts/Debug/WebSpider",
+      "args": [
+        "--help"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build Debug",
+      "MIMode": "gdb",
+      "linux": {
+        "MIMode": "gdb"
+      },
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}\\artifacts\\Debug\\WebSpider.exe"
+      }
+    },
+    {
+      "name": "Launch Example Crawl (Release)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/artifacts/Release/WebSpider",
+      "args": [
+        "--url",
+        "https://example.com",
+        "--depth",
+        "1",
+        "--threads",
+        "4",
+        "--max-pages",
+        "16",
+        "--reportfile",
+        "artifacts/example-report.txt"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build Release",
+      "MIMode": "gdb",
+      "linux": {
+        "MIMode": "gdb"
+      },
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}\\artifacts\\Release\\WebSpider.exe"
+      }
+    }
+  ]
+}
